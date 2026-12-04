@@ -1,7 +1,7 @@
 # syntax=docker/dockerfile:1
 
 # build: install the runtime dependencies into a virtualenv
-FROM python:3.14-slim AS build
+FROM python:3.15-slim AS build
 
 ENV PIP_NO_CACHE_DIR=1 \
     PIP_DISABLE_PIP_VERSION_CHECK=1 \
@@ -21,7 +21,7 @@ RUN /opt/poetry/bin/poetry install --only main --no-root --no-interaction
 
 
 # run: a small image with just the app
-FROM python:3.14-slim
+FROM python:3.15-slim
 
 LABEL org.opencontainers.image.title="V.A.U.L.T" \
       org.opencontainers.image.description="Self-hosted, offline-first inventory manager for food, water, medications, ammunition and preparedness gear." \
